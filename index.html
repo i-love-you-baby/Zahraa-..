@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبة قلبي "زهراء"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; font-family: 'Cairo', sans-serif; text-align: center;
+        }
+
+        .container {
+            width: 90%; max-width: 550px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 118, 117, 0.2);
+            z-index: 10; display: none;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .container.active {
+            display: block; opacity: 1; transform: translateY(0);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 { 
+            font-family: 'Aref Ruqaa', serif; font-size: 2.5rem;
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px; text-shadow: 0px 4px 15px rgba(255, 117, 140, 0.4);
+        }
+        
+        p { font-size: 1.4rem; line-height: 1.9; color: #e0e0e0; margin-bottom: 40px; font-weight: 400; }
+
+        .btn {
+            background: transparent; color: #ff7eb3;
+            border: 2px solid #ff7eb3; padding: 12px 45px;
+            font-size: 1.2rem; border-radius: 50px;
+            cursor: pointer; transition: all 0.4s ease;
+            font-family: 'Cairo', sans-serif; font-weight: 700;
+            box-shadow: 0 0 15px rgba(255, 126, 179, 0.2);
+        }
+        
+        .btn:hover { background: #ff7eb3; color: #0f0c29; box-shadow: 0 0 30px rgba(255, 126, 179, 0.6); transform: translateY(-3px) scale(1.05); }
+
+        .heart, .firefly { position: absolute; pointer-events: none; z-index: 1; }
+        .heart { color: #ff4757; text-shadow: 0 0 10px rgba(255, 71, 87, 0.8); }
+        .firefly { background: #ffeb3b; border-radius: 50%; box-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b; }
+
+        .subtitle { color: #d4af37; font-weight: 700; margin-bottom: 15px; letter-spacing: 1px; font-size: 1.1rem; }
+        .signature { color: #d4af37; font-weight: bold; font-size: 1.2rem; margin-top: 20px; font-family: 'Amiri', serif; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/y5jsrw.m4a" type="audio/x-m4a">
+    </audio>
+
+    <div id="page1" class="container active">
+        <div class="subtitle">From your love..</div>
+        <h1>قبل ما نبدأ..</h1>
+        <p>اتمنى دائماً يكون ببالج أحبج وكل كلامي ميوفي حقج</p>
+        <button class="btn" onclick="startApp()">أكمل..</button>
+    </div>
+
+    <div id="page2" class="container">
+        <h1>إلى زهرتي حبيبة عمري</h1>
+        <p>يا احلا واحن انسانه اشوفها بكل حياتي الصدفه الي نورت عمري.. كل عام وانتي بخير يا روحي</p>
+        <button class="btn" onclick="nextPage(3)">اضغط للتكملة</button>
+    </div>
+
+    <div id="page3" class="container">
+        <p>الناس كلها تفرح بالعيد بس اني افرح من اشوفج بخير، اريد دائماً يكون ببالج ابداً ماتغير شعوري تجاهج ولا الطريقة الي تخليني اشعر بيها</p>
+        <button class="btn" onclick="nextPage(4)">اضغط للتكملة</button>
+    </div>
+
+    <div id="page4" class="container">
+        <p>اتمنالج الخير والسعادة وطولة العمر يا أحن وأحلى إنسان أشوفه بحياتي.. جداً ممتن لوجودج.. لان زهراء!!!! حياتي محلوة بدونج</p>
+        <h2 style="color: #ff4757; font-family: 'Aref Ruqaa', serif; font-size: 2.5rem; text-shadow: 0 0 20px rgba(255,71,87,0.5);">أحبج جداً ❤️</h2>
+        <div class="signature">حبيبج المخلص للابد يوسف.</div>
+    </div>
+
+    <script>
+        function startApp() {
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(e => console.log("Audio play deferred"));
+            nextPage(2);
+        }
+
+        function nextPage(pageNum) {
+            const currentActive = document.querySelector('.container.active');
+            currentActive.style.opacity = '0';
+            currentActive.style.transform = 'translateY(-20px)';
+            setTimeout(() => {
+                currentActive.classList.remove('active');
+                currentActive.style.display = 'none';
+                const nextPageElem = document.getElementById('page' + pageNum);
+                nextPageElem.style.display = 'block';
+                setTimeout(() => nextPageElem.classList.add('active'), 50);
+            }, 400);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart'); heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw'; heart.style.top = '105vh';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            animateParticle(heart, 1.5);
+        }
+
+        function createFirefly() {
+            const firefly = document.createElement('div');
+            firefly.classList.add('firefly');
+            firefly.style.left = Math.random() * 100 + 'vw'; firefly.style.top = '105vh';
+            let size = Math.random() * 4 + 2;
+            firefly.style.width = size + 'px'; firefly.style.height = size + 'px';
+            document.body.appendChild(firefly);
+            animateParticle(firefly, 0.8);
+        }
+
+        function animateParticle(element, speedMultiplier) {
+            let position = 105;
+            let speed = (Math.random() * 0.15 + 0.1) * speedMultiplier;
+            let interval = setInterval(() => {
+                position -= speed;
+                element.style.top = position + 'vh';
+                if (position < -10) { clearInterval(interval); element.remove(); }
+            }, 16);
+        }
+
+        setInterval(createHeart, 400); 
+        setInterval(createFirefly, 150); 
+    </script>
+</body>
+</html>
